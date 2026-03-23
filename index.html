@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasidit Wansudon — Dev Identity Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --text-xs: clamp(0.65rem, 0.6rem + 0.2vw, 0.75rem);
+  --text-sm: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-base: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+  --text-lg: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  --text-xl: clamp(1.2rem, 1rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --radius-sm: 0.375rem; --radius-md: 0.5rem;
+  --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-full: 9999px;
+  --transition: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0d0d0f;
+  --surface: #141416;
+  --surface-2: #1a1a1d;
+  --surface-3: #202025;
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.12);
+  --text: #e8e8ea;
+  --text-muted: #7a7a82;
+  --text-faint: #3a3a42;
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.7);
+  --glow: 0 0 40px rgba(79,152,163,0.12);
+}
+
+[data-theme="light"] {
+  --bg: #f4f4f6;
+  --surface: #ffffff;
+  --surface-2: #f9f9fb;
+  --surface-3: #f0f0f4;
+  --border: rgba(0,0,0,0.07);
+  --border-strong: rgba(0,0,0,0.12);
+  --text: #18181b;
+  --text-muted: #6b7280;
+  --text-faint: #c4c4cc;
+  --shadow: 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --glow: 0 0 40px rgba(1,105,111,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--text-base);
+  min-height: 100vh;
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ── HEADER ── */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-3) var(--space-6);
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.logo {
+  display: flex; align-items: center; gap: var(--space-3);
+}
+.logo-mark {
+  width: 32px; height: 32px; flex-shrink: 0;
+}
+.logo-text { font-size: var(--text-sm); font-weight: 600; letter-spacing: -0.02em; }
+.logo-sub { font-size: var(--text-xs); color: var(--text-muted); font-family: var(--font-mono); }
+.header-actions { display: flex; gap: var(--space-2); align-items: center; }
+
+/* ── THEME TOGGLE ── */
+.theme-toggle {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--border-strong); }
+
+/* ── MAIN ── */
+.main { max-width: 900px; margin: 0 auto; padding: var(--space-8) var(--space-6); }
+
+/* ── HERO ── */
+.hero {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: var(--space-6); align-items: start;
+  margin-bottom: var(--space-8);
+  padding: var(--space-8);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--v-color), var(--v-accent), transparent);
+  transition: background var(--transition);
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--v-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--v-accent);
+  display: inline-block;
+}
+.hero-name {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: var(--space-2);
+}
+.hero-title {
+  font-size: var(--text-lg);
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-bottom: var(--space-4);
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+.hero-meta-item { display: flex; align-items: center; gap: 5px; }
+.hero-gpa {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(79,152,163,0.12);
+  border: 1px solid rgba(79,152,163,0.2);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--v-accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── VERSION SWITCHER ── */
+.version-section { margin-bottom: var(--space-6); }
+.version-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+.version-tabs {
+  display: flex; gap: var(--space-2); flex-wrap: wrap;
+}
+.v-tab {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-weight: 500;
+  position: relative;
+}
+.v-tab:hover { color: var(--text); border-color: var(--border-strong); }
+.v-tab.active {
+  background: var(--v-color);
+  color: white;
+  border-color: var(--v-color);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--v-color) 30%, transparent);
+}
+.v-tab.active::after {
+  content: attr(data-era);
+  position: absolute;
+  bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: var(--font-mono);
+}
+
+/* ── DIFF BANNER ── */
+.diff-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--v-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+  animation: slideDown 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.diff-title {
+  font-size: var(--text-xs);
+  color: var(--v-accent);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.diff-title svg { width: 14px; height: 14px; }
+.diff-list {
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+  list-style: none;
+}
+.diff-item {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+.diff-item.new { background: rgba(110,231,183,0.08); border-color: rgba(110,231,183,0.2); color: #6ee7b7; }
+.diff-item.up  { background: rgba(147,197,253,0.08); border-color: rgba(147,197,253,0.2); color: #93c5fd; }
+.diff-item.milestone { background: color-mix(in srgb, var(--v-color) 10%, transparent); border-color: color-mix(in srgb, var(--v-color) 25%, transparent); color: var(--v-accent); }
+
+/* ── GRID ── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.content-grid.triple {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+@media (max-width: 680px) {
+  .content-grid, .content-grid.triple { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.35s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-header {
+  display: flex; align-items: center; gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.card-icon {
+  width: 28px; height: 28px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--v-color) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--v-color) 20%, transparent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.card-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+.card-subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ── STACK BADGES ── */
+.badge-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  transition: all var(--transition);
+  position: relative;
+}
+.badge.is-new {
+  background: rgba(110,231,183,0.08);
+  border-color: rgba(110,231,183,0.2);
+  color: #6ee7b7;
+}
+.badge.is-new::after {
+  content: '★';
+  font-size: 0.55rem;
+  margin-left: 3px;
+  opacity: 0.8;
+}
+.badge.is-up {
+  background: rgba(147,197,253,0.08);
+  border-color: rgba(147,197,253,0.2);
+  color: #93c5fd;
+}
+
+/* ── PROJECTS ── */
+.project-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.project-item {
+  display: flex; gap: var(--space-2); align-items: flex-start;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+.project-item:last-child { border-bottom: none; }
+.project-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--v-accent);
+  flex-shrink: 0;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+/* ── GOALS ── */
+.goal-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.goal-item {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.goal-status {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.goal-status.completed { background: #6ee7b7; box-shadow: 0 0 6px #6ee7b7; }
+.goal-status.active    { background: var(--v-accent); box-shadow: 0 0 6px var(--v-accent); animation: pulse 2s infinite; }
+.goal-status.building  { background: #fbbf24; box-shadow: 0 0 6px #fbbf24; animation: pulse 2s infinite; }
+.goal-status.planned   { background: var(--text-faint); }
+@keyframes pulse {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.5; }
+}
+
+/* ── SOFT SKILLS ── */
+.skill-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.skill-chip {
+  font-size: var(--text-xs);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.skill-chip.hobby {
+  background: color-mix(in srgb, var(--v-color) 8%, transparent);
+  border-color: color-mix(in srgb, var(--v-color) 15%, transparent);
+  color: var(--v-accent);
+}
+
+/* ── TIMELINE ── */
+.timeline {
+  display: flex;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+.timeline-node {
+  flex: 1;
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  transition: background var(--transition);
+  border-right: 1px solid var(--border);
+}
+.timeline-node:last-child { border-right: none; }
+.timeline-node:hover { background: var(--surface-2); }
+.timeline-node.active { background: color-mix(in srgb, var(--v-color) 8%, transparent); }
+.timeline-node.active::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--v-color);
+}
+.tl-era { font-size: 0.6rem; color: var(--text-faint); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+.tl-period { font-size: var(--text-xs); font-family: var(--font-mono); font-weight: 600; color: var(--text-muted); }
+.tl-role { font-size: 0.65rem; color: var(--text-faint); margin-top: 2px; }
+
+/* ── COPY BUTTON ── */
+.copy-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  margin-top: var(--space-4);
+}
+.copy-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+.copy-title { font-size: var(--text-sm); font-weight: 600; }
+.copy-btn {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--v-color);
+  color: white;
+  border: none; border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.copy-btn:hover { filter: brightness(1.15); box-shadow: 0 0 20px color-mix(in srgb, var(--v-color) 40%, transparent); }
+.copy-btn.copied { background: #22c55e; }
+.prompt-preview {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  max-height: 160px;
+  overflow-y: auto;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+}
+
+/* ── LEGEND ── */
+.legend {
+  display: flex; gap: var(--space-4); align-items: center;
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-label="KW Logo">
+      <rect width="32" height="32" rx="8" fill="var(--v-color,#01696f)"/>
+      <path d="M8 8 L14 16 L8 24" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M18 12 L24 16 L18 20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6"/>
+    </svg>
+    <div>
+      <div class="logo-text">Kasidit Wansudon</div>
+      <div class="logo-sub">Dev Identity Card</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TIMELINE BAR -->
+  <div class="timeline" id="timeline-bar">
+    <div class="timeline-node active" data-v="v1" onclick="switchVersion('v1')">
+      <div class="tl-era">The Beginning</div>
+      <div class="tl-period">2020–2022</div>
+      <div class="tl-role">Technician / Shop</div>
+    </div>
+    <div class="timeline-node" data-v="v2" onclick="switchVersion('v2')">
+      <div class="tl-era">Going Full-Stack</div>
+      <div class="tl-period">2022–2023</div>
+      <div class="tl-role">Freelance Dev</div>
+    </div>
+    <div class="timeline-node" data-v="v3" onclick="switchVersion('v3')">
+      <div class="tl-era">Enterprise Level</div>
+      <div class="tl-period">2023–2025</div>
+      <div class="tl-role">@ OPPO</div>
+    </div>
+    <div class="timeline-node" data-v="v4" onclick="switchVersion('v4')">
+      <div class="tl-era">AI & Independence</div>
+      <div class="tl-period">2026 ✦</div>
+      <div class="tl-role">Senior + AI Builder</div>
+    </div>
+  </div>
+
+  <!-- VERSION SWITCHER -->
+  <div class="version-section">
+    <div class="version-label">// compare versions</div>
+    <div class="version-tabs">
+      <button class="v-tab active" data-v="v1" data-era="The Beginning" onclick="switchVersion('v1')">v1 · 2020</button>
+      <button class="v-tab" data-v="v2" data-era="Going Full-Stack" onclick="switchVersion('v2')">v2 · 2022</button>
+      <button class="v-tab" data-v="v3" data-era="Enterprise" onclick="switchVersion('v3')">v3 · 2023</button>
+      <button class="v-tab" data-v="v4" data-era="AI & Independence" onclick="switchVersion('v4')">v4 · 2026 ✦</button>
+    </div>
+  </div>
+
+  <!-- DIFF BANNER (hidden initially) -->
+  <div class="diff-banner" id="diff-banner" style="display:none;">
+    <div class="diff-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      <span id="diff-label">What changed</span>
+    </div>
+    <ul class="diff-list" id="diff-list"></ul>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero" id="hero-card">
+    <div>
+      <div class="hero-eyebrow" id="hero-era">The Beginning</div>
+      <div class="hero-name">Kasidit Wansudon</div>
+      <div class="hero-title" id="hero-title">Computer Technician & Shop Owner</div>
+      <div class="hero-meta">
+        <span class="hero-meta-item">📍 <span id="hero-location">Sisaket, Thailand</span></span>
+        <span class="hero-meta-item">💼 <span id="hero-company">Self-employed</span></span>
+        <span class="hero-meta-item">📅 <span id="hero-period">Jan 2020 – Mar 2022</span></span>
+      </div>
+    </div>
+    <div class="hero-gpa" id="hero-badge">🎓 GPA 3.736</div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <span>Stack badges:</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#6ee7b7;"></span> ★ NEW in this version</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#93c5fd;"></span> ↑ Upgraded</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--text-faint);"></span> Existing</span>
+  </div>
+
+  <!-- CONTENT GRID -->
+  <div class="content-grid">
+    <!-- STACK -->
+    <div class="card" id="stack-card">
+      <div class="card-header">
+        <div class="card-icon">⚙️</div>
+        <div>
+          <div class="card-title">Tech Stack</div>
+          <div class="card-subtitle" id="stack-count">4 technologies</div>
+        </div>
+      </div>
+      <div class="badge-list" id="stack-list"></div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="card" id="project-card">
+      <div class="card-header">
+        <div class="card-icon">🚀</div>
+        <div>
+          <div class="card-title">Projects</div>
+          <div class="card-subtitle" id="proj-count">3 projects</div>
+        </div>
+      </div>
+      <ul class="project-list" id="project-list"></ul>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <!-- GOALS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🎯</div>
+        <div>
+          <div class="card-title">Goals</div>
+          <div class="card-subtitle">This version targets</div>
+        </div>
+      </div>
+      <ul class="goal-list" id="goal-list"></ul>
+    </div>
+
+    <!-- SOFT SKILLS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🧠</div>
+        <div>
+          <div class="card-title">Soft Skills & Hobbies</div>
+          <div class="card-subtitle">Character traits</div>
+        </div>
+      </div>
+      <div class="skill-list" id="skill-list"></div>
+    </div>
+  </div>
+
+  <!-- COPY PROMPT -->
+  <div class="copy-section">
+    <div class="copy-header">
+      <div class="copy-title" id="copy-title">📋 Full Prompt — v1 · 2020</div>
+      <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy Prompt
+      </button>
+    </div>
+    <div class="prompt-preview" id="prompt-preview"></div>
+  </div>
+
+</main>
+
+<script>
+// ── DATA ──
+const versions = {
+  v1: {
+    label: "v1 · 2020", era: "The Beginning", color: "#6b7280", accent: "#9ca3af",
+    period: "Jan 2020 – Mar 2022", title: "Computer Technician & Shop Owner",
+    company: "Self-employed · Sisaket", location: "Sisaket, Thailand",
+    badge: "🎓 CS Started 2020",
+    stack: ["HTML/CSS/JS","PHP","Python (basic)","MySQL (basic)"],
+    stackNew: ["HTML/CSS/JS","PHP","Python (basic)","MySQL (basic)"],
+    stackUp: [],
+    projects: [
+      "Home computer shop — assembly & hardware repair",
+      "Small utility programs for shop management",
+      "First web projects (PHP, HTML/CSS basics)"
+    ],
+    goals: [
+      {text:"Learn to code seriously", status:"completed"},
+      {text:"Graduate from university", status:"completed"},
+      {text:"Build first client project", status:"completed"},
+    ],
+    softSkills: ["Self-starter","Customer service","Business owner mindset","Persistent learner"],
+    hobbies: ["🏀 Basketball","⚾ Baseball","🎮 Gaming"],
+    diff: null,
+  },
+  v2: {
+    label: "v2 · 2022", era: "Going Full-Stack", color: "#0891b2", accent: "#06b6d4",
+    period: "Aug 2022 – Jun 2023", title: "Freelance Full-Stack Developer",
+    company: "Multiple clients · Remote", location: "Sisaket → Remote",
+    badge: "🎓 GPA 3.736",
+    stack: ["PHP","Python","Flutter (Expert)","Vue.js","Node.js (Expert)","Laravel","MySQL","Firebase","Docker","MQTT/Socket.io","Figma","React","HTML/CSS/JS"],
+    stackNew: ["Flutter (Expert)","Vue.js","Node.js (Expert)","Laravel","Firebase","Docker","MQTT/Socket.io","Figma","React"],
+    stackUp: ["PHP","Python","MySQL"],
+    projects: [
+      "Phak Mai Community — product showcase website (Aug 2022)",
+      "Geo Location Social App — Python API + Flutter, cross-platform (Feb 2023)",
+      "PDF Checker Module — PHP + Flutter + Docker (Feb 2023)",
+      "Burapharux Hospital — Ksher Payment Gateway + RSA encryption (Mar 2023)",
+      "บอกเทศบาล Sisaket — LINE ChatBot + Node.js + Firebase (Apr 2023)"
+    ],
+    goals: [
+      {text:"Graduate GPA 3.7+", status:"completed"},
+      {text:"Build 5+ real client projects", status:"completed"},
+      {text:"Master Flutter cross-platform", status:"completed"},
+    ],
+    softSkills: ["Fast learner","Async communicator","Deadline-driven delivery","Full-stack versatility"],
+    hobbies: ["🏀 Basketball","⚾ Baseball","📹 YouTube teaching (Flutter/Python)"],
+    diff: [
+      {type:"new",text:"+NEW Flutter — cross-platform expert"},
+      {type:"new",text:"+NEW Vue.js frontend"},
+      {type:"new",text:"+NEW Node.js backend"},
+      {type:"new",text:"+NEW Laravel framework"},
+      {type:"new",text:"+NEW Docker deployment"},
+      {type:"new",text:"+NEW Firebase real-time DB"},
+      {type:"up",text:"↑UP PHP — production APIs"},
+      {type:"up",text:"↑UP MySQL — complex schemas"},
+      {type:"milestone",text:"🎓 Graduated GPA 3.736"},
+      {type:"milestone",text:"📹 Started YouTube coding channel"},
+    ],
+  },
+  v3: {
+    label: "v3 · 2023", era: "Enterprise Level", color: "#7c3aed", accent: "#a78bfa",
+    period: "Jun 2023 – Late 2025", title: "Full-Stack Programmer @ OPPO / Rainbow",
+    company: "Pos Sefi Group (OPPO) · Bangkok", location: "Bangkok, Thailand",
+    badge: "💼 Enterprise Lead",
+    stack: ["PHP","Laravel (Expert)","Vue.js","Zend Framework","Flutter (Expert)","Node.js (Expert)","MySQL","MongoDB","Docker","CI/CD","Git","DingTalk API","Figma","Agile","C# .NET Core","Golang"],
+    stackNew: ["Zend Framework","MongoDB","CI/CD","DingTalk API","Agile","C# .NET Core","Golang"],
+    stackUp: ["Laravel","Vue.js","Flutter","Git"],
+    projects: [
+      "Rainbow Solution — Web POS (restaurant: MQTT real-time, payments, Google Maps)",
+      "OPPO Sellin/Sellout — Zend Framework enterprise systems",
+      "OPPO HR + AppHR — Laravel API + Flutter mobile app",
+      "OPPO Approval Workflow — complex Vue.js multi-condition approval",
+      "OPPO DingTalk Webhook Middleware — Lead developer & architect"
+    ],
+    goals: [
+      {text:"Lead enterprise integration project", status:"completed"},
+      {text:"Master DingTalk API & webhooks", status:"completed"},
+      {text:"Work at Bangkok-based company", status:"completed"},
+    ],
+    softSkills: ["Team leadership","Bilingual TH/EN","Git precision at scale","Systems architect mindset"],
+    hobbies: ["🏀 Basketball","⚾ Baseball","🎮 Gaming"],
+    diff: [
+      {type:"new",text:"+NEW Zend Framework (enterprise PHP)"},
+      {type:"new",text:"+NEW DingTalk API (enterprise integration)"},
+      {type:"new",text:"+NEW Agile methodology"},
+      {type:"new",text:"+NEW MongoDB"},
+      {type:"new",text:"+NEW C# .NET Core"},
+      {type:"new",text:"+NEW Golang"},
+      {type:"up",text:"↑UP Laravel — HR system architect"},
+      {type:"up",text:"↑UP Vue.js — complex approval flows"},
+      {type:"up",text:"↑UP Flutter — AppHR cross-platform"},
+      {type:"milestone",text:"🚀 First team lead role"},
+      {type:"milestone",text:"💼 Joined enterprise OPPO Bangkok"},
+    ],
+  },
+  v4: {
+    label: "v4 · 2026 ✦", era: "AI & Independence", color: "#01696f", accent: "#4f98a3",
+    period: "2026 – Present", title: "Senior Dev + IT PM + AI Builder",
+    company: "Pos Sefi Group → Remote-ready", location: "Mexico City / Remote",
+    badge: "🌏 Remote-Ready",
+    stack: ["PHP","Laravel 10/11","Vue 3","PrimeVue","Tailwind CSS v4","TypeScript","Node.js","MySQL","Redis","AWS EC2","Docker","Vercel","Cloudflare","Supabase","DingTalk API","LINE OA API","OpenAI API","Cursor IDE","GitHub Copilot","Claude AI","DeepSeek","Gemini","PM2","CI/CD","Next.js"],
+    stackNew: ["Vue 3","PrimeVue","TypeScript","Redis","AWS EC2","Vercel","Cloudflare","Supabase","OpenAI API","Cursor IDE","GitHub Copilot","Claude AI","DeepSeek","Gemini","Next.js"],
+    stackUp: ["Laravel → 10/11","Tailwind → v4","Node.js + PM2"],
+    projects: [
+      "HR/Leave Management SaaS — Laravel + Vue 3 + AI (🔨 building)",
+      "OpenClaw AI Platform — local LLM + cloud hybrid routing (🔨 building)",
+      "kasidit-blog — Next.js 16 + React 19 + Supabase + Tailwind v4",
+      "CodeCanyon Templates — passive income stream (📋 planning)",
+      "AI Chatbot for Thai SMEs — LINE OA + OpenAI API (📋 planning)"
+    ],
+    goals: [
+      {text:"AWS SAA-C03 certification (2026)", status:"active"},
+      {text:"Remote role AU/US market (70K–85K THB equiv.)", status:"active"},
+      {text:"Launch HR SaaS for Thai SMEs", status:"building"},
+      {text:"Build passive income streams", status:"building"},
+      {text:"OpenClaw AI Platform", status:"building"},
+    ],
+    softSkills: ["Systems thinker","Bias to ship","Async-first communicator","24/7 production mindset","Team player"],
+    hobbies: ["🏀 Basketball","⚾ Baseball","🤖 AI tool explorer","🎮 Gaming"],
+    diff: [
+      {type:"new",text:"+NEW TypeScript"},
+      {type:"new",text:"+NEW Vue 3 + PrimeVue"},
+      {type:"new",text:"+NEW AWS EC2 cloud infra"},
+      {type:"new",text:"+NEW Redis caching"},
+      {type:"new",text:"+NEW Supabase"},
+      {type:"new",text:"+NEW Next.js 16 (blog project)"},
+      {type:"new",text:"+NEW AI tools (Claude, DeepSeek, Gemini)"},
+      {type:"new",text:"+NEW OpenAI API integration"},
+      {type:"new",text:"+NEW PM2 production deployment"},
+      {type:"up",text:"↑UP Laravel → 10/11 SaaS arch"},
+      {type:"up",text:"↑UP Tailwind → v4"},
+      {type:"milestone",text:"🤖 Building OpenClaw AI Platform"},
+      {type:"milestone",text:"🌏 Targeting remote AU/US market"},
+      {type:"milestone",text:"💰 Building passive income streams"},
+    ],
+  }
+};
+
+let currentVersion = 'v1';
+
+function buildPrompt(v) {
+  const d = versions[v];
+  const goals = d.goals.map(g => `  • ${g.text} [${g.status.toUpperCase()}]`).join('\n');
+  const stack = d.stack.join(' · ');
+  const skills = [...d.softSkills, ...d.hobbies].join(' · ');
+  return `╔════════════════════════════════════════════════════════╗
+║  🚀 KASIDIT WANSUDON — Dev Identity Card ${d.label.padEnd(14)}║
+╚════════════════════════════════════════════════════════╝
+
+👤 NAME       : Kasidit Wansudon
+📅 VERSION    : ${d.label} — ${d.era}
+💼 ROLE       : ${d.title}
+🏢 COMPANY    : ${d.company}
+📍 LOCATION   : ${d.location}
+🗣️  LANGUAGES  : Thai (native) · English (professional)
+
+━━━ TECH STACK ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${stack}
+
+━━━ GOALS THIS VERSION ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${goals}
+
+━━━ SOFT SKILLS & HOBBIES ━━━━━━━━━━━━━━━━━━━━━━━━━
+${skills}
+
+━━━ AI INSTRUCTIONS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Default language : Thai (unless I say English)
+✅ Code comments    : Always English
+✅ Solutions        : Bullet summary + trade-offs
+✅ Currency         : Show THB equivalent when relevant
+✅ Tone             : Direct, concise, no fluff
+
+━━━ CURRENT TASK ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[👇 วางงานของคุณตรงนี้]
+
+
+━━━ CONTEXT ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[📋 วาง code / error / schema ที่เกี่ยวข้อง]
+
+╔════════════════════════════════════════════════════╗
+║  Output: practical, production-ready, actionable.  ║
+╚════════════════════════════════════════════════════╝`;
+}
+
+function switchVersion(v) {
+  const prev = currentVersion;
+  currentVersion = v;
+  const d = versions[v];
+
+  // CSS vars on root
+  document.documentElement.style.setProperty('--v-color', d.color);
+  document.documentElement.style.setProperty('--v-accent', d.accent);
+
+  // Active tabs
+  document.querySelectorAll('.v-tab').forEach(t => t.classList.toggle('active', t.dataset.v === v));
+  document.querySelectorAll('.timeline-node').forEach(t => t.classList.toggle('active', t.dataset.v === v));
+
+  // Hero
+  document.getElementById('hero-era').textContent = d.era;
+  document.getElementById('hero-title').textContent = d.title;
+  document.getElementById('hero-location').textContent = d.location;
+  document.getElementById('hero-company').textContent = d.company;
+  document.getElementById('hero-period').textContent = d.period;
+  document.getElementById('hero-badge').textContent = d.badge;
+
+  // Diff Banner
+  const banner = document.getElementById('diff-banner');
+  const diffList = document.getElementById('diff-list');
+  if (d.diff && v !== 'v1') {
+    banner.style.display = 'block';
+    const vIdx = ['v1','v2','v3','v4'].indexOf(v);
+    const prevV = ['v1','v2','v3','v4'][vIdx - 1];
+    document.getElementById('diff-label').textContent = `Growth from ${versions[prevV]?.label || ''} → ${d.label}`;
+    diffList.innerHTML = d.diff.map(item =>
+      `<li class="diff-item ${item.type}">${item.text}</li>`
+    ).join('');
+  } else {
+    banner.style.display = 'none';
+  }
+
+  // Stack
+  const stackList = document.getElementById('stack-list');
+  stackList.innerHTML = d.stack.map(s => {
+    const isNew = d.stackNew.includes(s) || d.stackNew.some(n => s.startsWith(n.split(' ')[0]) && s !== n);
+    const isUp  = d.stackUp.includes(s) || d.stackUp.some(u => s.startsWith(u.split(' ')[0]));
+    const cls = isNew ? 'badge is-new' : (isUp ? 'badge is-up' : 'badge');
+    return `<span class="${cls}">${s}</span>`;
+  }).join('');
+  document.getElementById('stack-count').textContent = `${d.stack.length} technologies`;
+
+  // Projects
+  const projList = document.getElementById('project-list');
+  projList.innerHTML = d.projects.map(p =>
+    `<li class="project-item"><span class="project-dot"></span><span>${p}</span></li>`
+  ).join('');
+  document.getElementById('proj-count').textContent = `${d.projects.length} projects`;
+
+  // Goals
+  const goalList = document.getElementById('goal-list');
+  goalList.innerHTML = d.goals.map(g =>
+    `<li class="goal-item"><span class="goal-status ${g.status}"></span><span>${g.text}</span></li>`
+  ).join('');
+
+  // Soft Skills
+  const skillList = document.getElementById('skill-list');
+  skillList.innerHTML = [
+    ...d.softSkills.map(s => `<span class="skill-chip">${s}</span>`),
+    ...d.hobbies.map(h => `<span class="skill-chip hobby">${h}</span>`)
+  ].join('');
+
+  // Copy section
+  document.getElementById('copy-title').textContent = `📋 Full Prompt — ${d.label}`;
+  document.getElementById('prompt-preview').textContent = buildPrompt(v);
+
+  // Reset copy button
+  const btn = document.getElementById('copy-btn');
+  btn.textContent = '';
+  btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Prompt`;
+  btn.classList.remove('copied');
+}
+
+function copyPrompt() {
+  const text = buildPrompt(currentVersion);
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 12 4 10"/></svg> Copied!`;
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Prompt`;
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// Theme toggle
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = 'dark';
+  t && t.addEventListener('click', () => {
+    d = d === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+    t.innerHTML = d === 'dark'
+      ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+      : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
+  });
+})();
+
+// Init
+switchVersion('v4');
+// Then switch back to v1 to start fresh
+setTimeout(() => switchVersion('v1'), 50);
+</script>
+</body>
+</html>
