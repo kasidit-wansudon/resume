@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kasidit Wansudon — Dev Identity Card</title>
+<meta name="description" content="Kasidit Wansudon's experience as versions v1 (2020) to v4 (2026): stack, projects, goals, and what changed since the version before.">
+<link rel="canonical" href="https://kasidit-wansudon.github.io/resume/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kasidit Wansudon — Dev Identity Card">
+<meta property="og:description" content="My experience as versions v1 (2020) to v4 (2026), and what changed in each.">
+<meta property="og:url" content="https://kasidit-wansudon.github.io/resume/">
+<meta property="og:image" content="https://kasidit-wansudon.github.io/resume/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='32' height='32' rx='8' fill='%2301696f' stroke='none'/%3E%3Cpath d='M8 8 L14 16 L8 24' stroke-width='2.5'/%3E%3Cpath d='M18 12 L24 16 L18 20' stroke-width='2' opacity='.6'/%3E%3C/svg%3E">
+<script>
+// The theme chosen last time, before anything is painted
+try { if (localStorage.getItem('resume-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch { /* storage blocked: dark */ }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -25,6 +41,7 @@
   --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-full: 9999px;
   --transition: 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+body { --v-button: color-mix(in srgb, var(--v-color) 85%, black); } /* white text on the plain colour is too pale in v2 */
 
 [data-theme="dark"] {
   --bg: #0d0d0f;
@@ -34,7 +51,7 @@
   --border: rgba(255,255,255,0.07);
   --border-strong: rgba(255,255,255,0.12);
   --text: #e8e8ea;
-  --text-muted: #7a7a82;
+  --text-muted: #92929a;
   --text-faint: #3a3a42;
   --text-new: #6ee7b7;
   --text-up: #93c5fd;
@@ -52,7 +69,7 @@
   --border: rgba(0,0,0,0.07);
   --border-strong: rgba(0,0,0,0.12);
   --text: #18181b;
-  --text-muted: #6b7280;
+  --text-muted: #5b6270;
   --text-faint: #c4c4cc;
   --text-new: #047857;
   --text-up: #1d4ed8;
@@ -203,9 +220,9 @@ body {
 }
 .v-tab:hover { color: var(--text); border-color: var(--border-strong); }
 .v-tab.active {
-  background: var(--v-color);
+  background: var(--v-button);
   color: white;
-  border-color: var(--v-color);
+  border-color: var(--v-button);
   box-shadow: 0 0 20px color-mix(in srgb, var(--v-color) 30%, transparent);
 }
 .version-era {
@@ -414,7 +431,10 @@ body {
   overflow: hidden;
   margin-bottom: var(--space-4);
 }
+/* the bar and the buttons below it do the same, so both are real buttons */
 .timeline-node {
+  font: inherit; color: inherit; background: none; border: 0;
+  display: flex; flex-direction: column; align-items: stretch;
   flex: 1;
   padding: var(--space-4) var(--space-3);
   text-align: center;
@@ -448,7 +468,7 @@ body {
 .copy-btn {
   display: flex; align-items: center; gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
-  background: var(--v-color);
+  background: var(--v-button);
   color: white;
   border: none; border-radius: var(--radius-md);
   font-size: var(--text-sm);
@@ -457,7 +477,7 @@ body {
   transition: all var(--transition);
 }
 .copy-btn:hover { filter: brightness(1.15); box-shadow: 0 0 20px color-mix(in srgb, var(--v-color) 40%, transparent); }
-.copy-btn.copied { background: #22c55e; }
+.copy-btn.copied { background: #15803d; }
 .prompt-preview {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -490,6 +510,13 @@ body {
 .legend-item { display: flex; align-items: center; gap: 5px; }
 .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
 
+/* ── KEYBOARD, LESS MOTION ── */
+:focus-visible { outline: 2px solid var(--text-up); outline-offset: 2px; }
+.timeline-node:focus-visible { outline-offset: -3px; border-radius: var(--radius-lg); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
 /* ── SCROLLBAR ── */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: var(--surface); }
@@ -501,7 +528,7 @@ body {
 <!-- HEADER -->
 <header class="header">
   <div class="logo">
-    <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-label="KW Logo">
+    <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <rect width="32" height="32" rx="8" fill="var(--v-color,#01696f)"/>
       <path d="M8 8 L14 16 L8 24" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       <path d="M18 12 L24 16 L18 20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.6"/>
@@ -525,36 +552,36 @@ body {
 
   <!-- TIMELINE BAR -->
   <div class="timeline" id="timeline-bar">
-    <div class="timeline-node active" data-v="v1" onclick="switchVersion('v1')">
-      <div class="tl-era">The Beginning</div>
-      <div class="tl-period">2020–2022</div>
-      <div class="tl-role">Technician / Shop</div>
-    </div>
-    <div class="timeline-node" data-v="v2" onclick="switchVersion('v2')">
-      <div class="tl-era">Going Full-Stack</div>
-      <div class="tl-period">2022–2023</div>
-      <div class="tl-role">Freelance Dev</div>
-    </div>
-    <div class="timeline-node" data-v="v3" onclick="switchVersion('v3')">
-      <div class="tl-era">Enterprise Level</div>
-      <div class="tl-period">2023–2025</div>
-      <div class="tl-role">@ OPPO</div>
-    </div>
-    <div class="timeline-node" data-v="v4" onclick="switchVersion('v4')">
-      <div class="tl-era">AI & Independence</div>
-      <div class="tl-period">2026 ✦</div>
-      <div class="tl-role">Senior + AI Builder</div>
-    </div>
+    <button type="button" class="timeline-node active" data-v="v1" onclick="choose('v1')">
+      <span class="tl-era">The Beginning</span>
+      <span class="tl-period">2020–2022</span>
+      <span class="tl-role">Technician / Shop</span>
+    </button>
+    <button type="button" class="timeline-node" data-v="v2" onclick="choose('v2')">
+      <span class="tl-era">Going Full-Stack</span>
+      <span class="tl-period">2022–2023</span>
+      <span class="tl-role">Freelance Dev</span>
+    </button>
+    <button type="button" class="timeline-node" data-v="v3" onclick="choose('v3')">
+      <span class="tl-era">Enterprise Level</span>
+      <span class="tl-period">2023–2025</span>
+      <span class="tl-role">@ OPPO</span>
+    </button>
+    <button type="button" class="timeline-node" data-v="v4" onclick="choose('v4')">
+      <span class="tl-era">AI & Independence</span>
+      <span class="tl-period">2026 ✦</span>
+      <span class="tl-role">Senior + AI Builder</span>
+    </button>
   </div>
 
   <!-- VERSION SWITCHER -->
   <div class="version-section">
     <div class="version-label">// compare versions <span class="version-era" id="version-era">The Beginning</span></div>
     <div class="version-tabs">
-      <button class="v-tab active" data-v="v1" onclick="switchVersion('v1')">v1 · 2020</button>
-      <button class="v-tab" data-v="v2" onclick="switchVersion('v2')">v2 · 2022</button>
-      <button class="v-tab" data-v="v3" onclick="switchVersion('v3')">v3 · 2023</button>
-      <button class="v-tab" data-v="v4" onclick="switchVersion('v4')">v4 · 2026 ✦</button>
+      <button class="v-tab active" data-v="v1" onclick="choose('v1')">v1 · 2020</button>
+      <button class="v-tab" data-v="v2" onclick="choose('v2')">v2 · 2022</button>
+      <button class="v-tab" data-v="v3" onclick="choose('v3')">v3 · 2023</button>
+      <button class="v-tab" data-v="v4" onclick="choose('v4')">v4 · 2026 ✦</button>
     </div>
   </div>
 
@@ -571,7 +598,7 @@ body {
   <div class="hero" id="hero-card">
     <div>
       <div class="hero-eyebrow" id="hero-era">The Beginning</div>
-      <div class="hero-name">Kasidit Wansudon</div>
+      <h1 class="hero-name">Kasidit Wansudon</h1>
       <div class="hero-title" id="hero-title">Computer Technician & Shop Owner</div>
       <div class="hero-meta">
         <span class="hero-meta-item">📍 <span id="hero-location">Sisaket, Thailand</span></span>
@@ -597,7 +624,7 @@ body {
       <div class="card-header">
         <div class="card-icon">⚙️</div>
         <div>
-          <div class="card-title">Tech Stack</div>
+          <h2 class="card-title">Tech Stack</h2>
           <div class="card-subtitle" id="stack-count">4 technologies</div>
         </div>
       </div>
@@ -609,7 +636,7 @@ body {
       <div class="card-header">
         <div class="card-icon">🚀</div>
         <div>
-          <div class="card-title">Projects</div>
+          <h2 class="card-title">Projects</h2>
           <div class="card-subtitle" id="proj-count">3 projects</div>
         </div>
       </div>
@@ -623,7 +650,7 @@ body {
       <div class="card-header">
         <div class="card-icon">🎯</div>
         <div>
-          <div class="card-title">Goals</div>
+          <h2 class="card-title">Goals</h2>
           <div class="card-subtitle">This version targets</div>
         </div>
       </div>
@@ -635,7 +662,7 @@ body {
       <div class="card-header">
         <div class="card-icon">🧠</div>
         <div>
-          <div class="card-title">Soft Skills & Hobbies</div>
+          <h2 class="card-title">Soft Skills & Hobbies</h2>
           <div class="card-subtitle">Character traits</div>
         </div>
       </div>
@@ -646,13 +673,13 @@ body {
   <!-- COPY PROMPT -->
   <div class="copy-section">
     <div class="copy-header">
-      <div class="copy-title" id="copy-title">📋 Full Prompt — v1 · 2020</div>
-      <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">
+      <h2 class="copy-title" id="copy-title">📋 Full Prompt — v1 · 2020</h2>
+      <button type="button" class="copy-btn" id="copy-btn" aria-live="polite" onclick="copyPrompt()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         Copy Prompt
       </button>
     </div>
-    <div class="prompt-preview" id="prompt-preview"></div>
+    <div class="prompt-preview" id="prompt-preview" tabindex="0" role="region" aria-labelledby="copy-title"></div>
   </div>
 
 </main>
@@ -843,7 +870,6 @@ ${skills}
 }
 
 function switchVersion(v) {
-  const prev = currentVersion;
   currentVersion = v;
   const d = versions[v];
 
@@ -852,8 +878,10 @@ function switchVersion(v) {
   document.documentElement.style.setProperty('--v-accent', d.accent);
 
   // Active tabs
-  document.querySelectorAll('.v-tab').forEach(t => t.classList.toggle('active', t.dataset.v === v));
-  document.querySelectorAll('.timeline-node').forEach(t => t.classList.toggle('active', t.dataset.v === v));
+  document.querySelectorAll('.v-tab, .timeline-node').forEach(t => {
+    t.classList.toggle('active', t.dataset.v === v);
+    t.setAttribute('aria-pressed', t.dataset.v === v);
+  });
 
   // Era next to the heading, so it never covers a tab
   document.getElementById('version-era').textContent = d.era;
@@ -915,44 +943,63 @@ function switchVersion(v) {
   document.getElementById('copy-title').textContent = `📋 Full Prompt — ${d.label}`;
   document.getElementById('prompt-preview').textContent = buildPrompt(v);
 
-  // Reset copy button
-  const btn = document.getElementById('copy-btn');
-  btn.textContent = '';
-  btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Prompt`;
-  btn.classList.remove('copied');
+  copyButton();
 }
 
-function copyPrompt() {
-  const text = buildPrompt(currentVersion);
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.getElementById('copy-btn');
-    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 12 4 10"/></svg> Copied!`;
-    btn.classList.add('copied');
-    setTimeout(() => {
-      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Prompt`;
-      btn.classList.remove('copied');
-    }, 2000);
-  });
+const COPY_ICON = '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
+const DONE_ICON = '<polyline points="20 6 9 12 4 10"/>';
+let copyTimer;
+
+function copyButton(text = 'Copy Prompt', icon = COPY_ICON) {
+  clearTimeout(copyTimer);
+  const btn = document.getElementById('copy-btn');
+  btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${icon}</svg> ${text}`;
+  btn.classList.toggle('copied', icon === DONE_ICON);
+}
+
+async function copyPrompt() {
+  let text = 'Copied!', icon = DONE_ICON;
+  try {
+    await navigator.clipboard.writeText(buildPrompt(currentVersion));
+  } catch {
+    // The browser refused: mark the text, so one key press or a long tap copies it
+    getSelection().selectAllChildren(document.getElementById('prompt-preview'));
+    text = 'Text is selected, copy it now'; icon = COPY_ICON;
+  }
+  copyButton(text, icon);
+  copyTimer = setTimeout(copyButton, icon === DONE_ICON ? 2000 : 6000);
 }
 
 // Theme toggle
 (function(){
   const t = document.querySelector('[data-theme-toggle]');
   const r = document.documentElement;
-  let d = 'dark';
-  t && t.addEventListener('click', () => {
-    d = d === 'dark' ? 'light' : 'dark';
-    r.setAttribute('data-theme', d);
+  let d = r.dataset.theme;
+  const show = () => {
     t.innerHTML = d === 'dark'
       ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
       : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
+  };
+  t.addEventListener('click', () => {
+    d = d === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+    try { localStorage.setItem('resume-theme', d); } catch { /* storage blocked: not remembered */ }
+    show();
   });
+  show();
 })();
 
-// Init
-switchVersion('v4');
-// Then switch back to v1 to start fresh
-setTimeout(() => switchVersion('v1'), 50);
+// The version is in the address (#v3), so reload, back and a shared link show the same one
+function showFromAddress() {
+  const v = location.hash.slice(1);
+  switchVersion(Object.hasOwn(versions, v) ? v : 'v1');
+}
+function choose(v) {
+  if (v !== currentVersion) history.pushState(null, '', `#${v}`);
+  switchVersion(v);
+}
+addEventListener('popstate', showFromAddress);
+showFromAddress();
 </script>
 </body>
 </html>
