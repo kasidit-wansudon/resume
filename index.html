@@ -36,6 +36,8 @@
   --text: #e8e8ea;
   --text-muted: #7a7a82;
   --text-faint: #3a3a42;
+  --text-new: #6ee7b7;
+  --text-up: #93c5fd;
   --shadow: 0 4px 24px rgba(0,0,0,0.5);
   --shadow-lg: 0 12px 48px rgba(0,0,0,0.7);
   --glow: 0 0 40px rgba(79,152,163,0.12);
@@ -51,6 +53,8 @@
   --text: #18181b;
   --text-muted: #6b7280;
   --text-faint: #c4c4cc;
+  --text-new: #047857;
+  --text-up: #1d4ed8;
   --shadow: 0 4px 16px rgba(0,0,0,0.08);
   --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
   --glow: 0 0 40px rgba(1,105,111,0.08);
@@ -194,7 +198,6 @@ body {
   cursor: pointer;
   transition: all var(--transition);
   font-weight: 500;
-  position: relative;
 }
 .v-tab:hover { color: var(--text); border-color: var(--border-strong); }
 .v-tab.active {
@@ -203,11 +206,8 @@ body {
   border-color: var(--v-color);
   box-shadow: 0 0 20px color-mix(in srgb, var(--v-color) 30%, transparent);
 }
-.v-tab.active::after {
-  content: attr(data-era);
-  position: absolute;
-  bottom: calc(100% + 6px); left: 50%;
-  transform: translateX(-50%);
+.version-era {
+  margin-left: var(--space-2);
   background: var(--surface-3);
   border: 1px solid var(--border);
   color: var(--text-muted);
@@ -215,8 +215,8 @@ body {
   padding: 2px 6px;
   border-radius: var(--radius-full);
   white-space: nowrap;
-  pointer-events: none;
-  font-family: var(--font-mono);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 /* ── DIFF BANNER ── */
@@ -257,8 +257,8 @@ body {
   color: var(--text-muted);
   transition: all var(--transition);
 }
-.diff-item.new { background: rgba(110,231,183,0.08); border-color: rgba(110,231,183,0.2); color: #6ee7b7; }
-.diff-item.up  { background: rgba(147,197,253,0.08); border-color: rgba(147,197,253,0.2); color: #93c5fd; }
+.diff-item.new { background: rgba(110,231,183,0.08); border-color: rgba(110,231,183,0.2); color: var(--text-new); }
+.diff-item.up  { background: rgba(147,197,253,0.08); border-color: rgba(147,197,253,0.2); color: var(--text-up); }
 .diff-item.milestone { background: color-mix(in srgb, var(--v-color) 10%, transparent); border-color: color-mix(in srgb, var(--v-color) 25%, transparent); color: var(--v-accent); }
 
 /* ── GRID ── */
@@ -329,7 +329,7 @@ body {
 .badge.is-new {
   background: rgba(110,231,183,0.08);
   border-color: rgba(110,231,183,0.2);
-  color: #6ee7b7;
+  color: var(--text-new);
 }
 .badge.is-new::after {
   content: '★';
@@ -340,7 +340,7 @@ body {
 .badge.is-up {
   background: rgba(147,197,253,0.08);
   border-color: rgba(147,197,253,0.2);
-  color: #93c5fd;
+  color: var(--text-up);
 }
 
 /* ── PROJECTS ── */
@@ -429,9 +429,9 @@ body {
   position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
   background: var(--v-color);
 }
-.tl-era { font-size: 0.6rem; color: var(--text-faint); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+.tl-era { font-size: 0.6rem; color: var(--text-muted); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
 .tl-period { font-size: var(--text-xs); font-family: var(--font-mono); font-weight: 600; color: var(--text-muted); }
-.tl-role { font-size: 0.65rem; color: var(--text-faint); margin-top: 2px; }
+.tl-role { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
 
 /* ── COPY BUTTON ── */
 .copy-section {
@@ -476,7 +476,7 @@ body {
 .legend {
   display: flex; gap: var(--space-4); align-items: center;
   font-size: var(--text-xs);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   padding: var(--space-3) var(--space-5);
   background: var(--surface);
@@ -547,12 +547,12 @@ body {
 
   <!-- VERSION SWITCHER -->
   <div class="version-section">
-    <div class="version-label">// compare versions</div>
+    <div class="version-label">// compare versions <span class="version-era" id="version-era">The Beginning</span></div>
     <div class="version-tabs">
-      <button class="v-tab active" data-v="v1" data-era="The Beginning" onclick="switchVersion('v1')">v1 · 2020</button>
-      <button class="v-tab" data-v="v2" data-era="Going Full-Stack" onclick="switchVersion('v2')">v2 · 2022</button>
-      <button class="v-tab" data-v="v3" data-era="Enterprise" onclick="switchVersion('v3')">v3 · 2023</button>
-      <button class="v-tab" data-v="v4" data-era="AI & Independence" onclick="switchVersion('v4')">v4 · 2026 ✦</button>
+      <button class="v-tab active" data-v="v1" onclick="switchVersion('v1')">v1 · 2020</button>
+      <button class="v-tab" data-v="v2" onclick="switchVersion('v2')">v2 · 2022</button>
+      <button class="v-tab" data-v="v3" onclick="switchVersion('v3')">v3 · 2023</button>
+      <button class="v-tab" data-v="v4" onclick="switchVersion('v4')">v4 · 2026 ✦</button>
     </div>
   </div>
 
@@ -852,6 +852,9 @@ function switchVersion(v) {
   // Active tabs
   document.querySelectorAll('.v-tab').forEach(t => t.classList.toggle('active', t.dataset.v === v));
   document.querySelectorAll('.timeline-node').forEach(t => t.classList.toggle('active', t.dataset.v === v));
+
+  // Era next to the heading, so it never covers a tab
+  document.getElementById('version-era').textContent = d.era;
 
   // Hero
   document.getElementById('hero-era').textContent = d.era;
